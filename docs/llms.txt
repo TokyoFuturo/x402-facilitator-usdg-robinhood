@@ -1,0 +1,11 @@
+# Tokyo Futuro x402 facilitator
+> Settles USDG exact payments (x402 v2, EIP-3009) on Robinhood Chain (eip155:4663). Sellers answer 402 with their own payTo; the facilitator checks and sends the payment and pays the gas.
+
+- Facilitator: https://tokyofuturo-facilitator.gate-server.workers.dev
+- Seller guide with request and response examples: https://tokyofuturo-facilitator.gate-server.workers.dev/
+- Seller guide as markdown: https://tokyofuturo-facilitator.gate-server.workers.dev/seller.md
+- One-file example seller: https://tokyofuturo-facilitator.gate-server.workers.dev/example-seller.mjs
+- Endpoints: GET /supported, GET /health, GET /settlements, POST /verify, POST /settle
+- Asset: USDG 0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168 (6 decimals)
+- Limits per settlement, per day, per payer and per payee are published at /health
+- A buyer using the stock x402 client must allow the USDG asset (spendControls.allowedAssets)
