@@ -1,0 +1,21 @@
+{
+  "name": "tokyofuturo-facilitator",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/facilitator.test.mjs",
+    "test:anvil": "node test/anvil-settle.mjs",
+    "build:docs": "node scripts/build-docs.mjs",
+    "watch": "node scripts/watch.mjs",
+    "test:client": "node example-seller/client-lib-test.mjs"
+  },
+  "dependencies": {
+    "ethers": "^6.13.4"
+  },
+  "devDependencies": {
+    "@x402/evm": "^2.28.0",
+    "@x402/fetch": "^2.28.0",
+    "viem": "^2.58.15"
+  },
+  "description": "Tokyo Futuro x402 facilitator for USDG on Robinhood Chain (eip155:4663)"
+}

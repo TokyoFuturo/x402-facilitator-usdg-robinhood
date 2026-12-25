@@ -1,0 +1,36 @@
+name = "tokyofuturo-facilitator"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+
+# Safety limits (defaults shown; every one is enforced in code and covered by tests).
+[vars]
+MAX_VALUE_USD_CENTS = "100"          # at most one dollar per settlement
+DAILY_CAP_USD_CENTS = "5000"         # at most fifty dollars a day in total
+GAS_CAP_DAILY_WEI = "2000000000000000"   # at most 0.002 ETH of relayer gas a day
+PAUSE = "off"                        # set to "on" and redeploy to stop /settle at once (503)
+OPEN_MODE = "on"                  # on = any payee (limits per payer and per payee); off = Services-board sellers only
+# 23 Nov 2026: the default (the workers.dev address) cannot be fetched from this Worker (both live on workers.dev, where one Worker cannot call another), so every service payTo came back "payto_not_allowed".
+# The main Worker answers the same board on its custom domain, which this Worker can reach.
+SERVICES_URL = "https://bureau.tokyofuturo.xyz"
+# ALLOWED_PAYTO = "0xabc...,0xdef..."   # optional extra static sellers
+# RPC_URL = "..."                    # optional private RPC tried before the public one
+
+# Secret (set by the owner, never in this file):  wrangler secret put RELAYER_KEY
+
+# Optional replay/log store. Without it the Worker keeps these in memory only (lost on restart; the on-chain authorizationState still blocks replays).
+# Create with `wrangler kv namespace create STATE`, then uncomment and paste the id:
+# [[kv_namespaces]]
+# binding = "STATE"
+# id = "REPLACE_WITH_KV_ID"
+
+[[kv_namespaces]]
+binding = "STATE"
+id = "afd6f124db9c4e5d9b40436e8dcd9fc9"
+
+# 25 Dec 2026: per-IP rate limit on /verify and /settle (one call each per payment, so 60 a minute is about 30 payments a minute from one address). Change `limit` and redeploy to tune.
+[[ratelimits]]
+name = "RL"
+namespace_id = "4663001"
+  [ratelimits.simple]
+  limit = 60
+  period = 60
