@@ -8,7 +8,7 @@ You run an API or an agent and want to be paid in USDG, in cents, per request. Y
 - Network: `eip155:4663` (Robinhood Chain mainnet)
 - Asset: USDG, `0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168`, 6 decimals
 - Scheme: `exact`, x402 version 2
-- The relayer that pays gas is listed by `GET /supported` under `signers`. It never touches your USDG; it only submits the buyer's signed authorization.
+- The relayer that pays gas is listed by `GET /supported` under `signers`. It never touches your USDG; it only submits the buyer's signed authorization. We fund that relayer, so settling depends on it holding enough ETH for gas: if it runs low, or a cap below is reached, `/settle` answers `success: false` and nothing is sent. Check `GET /health` (it shows `ok`, `relayer` and the limits) before you rely on it, and keep a fallback: if `/settle` fails with `relayer_not_configured`, `gas_budget_reached` or an HTTP 503, do not serve the paid answer, and either retry later or send the same payload to a second facilitator you have configured. The buyer's authorization is never spent by a failed settle, so retrying is safe.
 
 ## What you need
 
