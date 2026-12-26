@@ -1,0 +1,7 @@
+node_modules/
+.wrangler/
+.dev.vars
+*.bak*
+watch-snapshots.json
+*.key
+.env
