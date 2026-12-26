@@ -13,7 +13,7 @@ Per settlement, per day in total, per payer per day and per hour, per payee per 
 
 ## Run the tests
 ```
-npm install && npm test        # mocked chain, 32 tests
+npm install && npm test        # mocked chain, 33 tests
 node test/anvil-settle.mjs                       # local fork check of the token domain
 ```
 
